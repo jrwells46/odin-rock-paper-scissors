@@ -4,6 +4,9 @@ function getComputerChoice() {
   return ['rock', 'paper', 'scissors'][random];
 }
 
-for (i = 0; i < 10; i++) {
-  console.log(getComputerChoice());
+// This program assumes the user will enter a valid choice
+function getHumanChoice() {
+  return prompt('Choose \'rock,\' \'paper,\' or \'scissors.\'');
 }
+
+console.log(getHumanChoice());
