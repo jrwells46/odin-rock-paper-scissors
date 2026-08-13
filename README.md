@@ -1,1 +1,1 @@
-# odin-rock-paper-scissors
+This project is a demo of basic JavaScript programming.
