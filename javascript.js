@@ -4,12 +4,9 @@ function getComputerChoice() {
   return ['rock', 'scissors', 'paper'][random];
 }
 
-// This program assumes the user will enter a valid choice
-function getHumanChoice() {
-  return prompt('Choose \'rock,\' \'paper,\' or \'scissors.\'');
-}
-
 function playGame() {
+  const ROUNDS_TO_PLAY = 5;
+
   let humanScore = 0;
   let computerScore = 0;
   let ties = 0;
@@ -19,17 +16,17 @@ function playGame() {
 
     function processTie() {
       ties += 1;
-      console.log(`Tie! You and the computer have both chosen ${choice}!`);
+      displayResult(`Tie! You and the computer have both chosen ${choice}!`);
     }
 
     function processWin() {
       humanScore += 1;
-      console.log(`You win! ${capitalizeFirstLetter(choice)} beats ${computerChoice}!`);
+      displayResult(`You win! ${capitalizeFirstLetter(choice)} beats ${computerChoice}!`);
     }
 
     function processLoss() {
       computerScore += 1;
-      console.log(`You lose! ${capitalizeFirstLetter(computerChoice)} beats ${choice}!`);
+      displayResult(`You lose! ${capitalizeFirstLetter(computerChoice)} beats ${choice}!`);
     }
 
     function capitalizeFirstLetter(word) {
@@ -50,28 +47,27 @@ function playGame() {
         computerChoice === 'rock' ? processWin() : processLoss();
         break;
     }
-  }
 
-  function playMultipleRounds(numberOfRounds) {
-    for (i = 0; i < numberOfRounds; i++) {
-      playRound(getHumanChoice(), getComputerChoice());
-    }
+    if (humanScore === ROUNDS_TO_PLAY || computerScore === ROUNDS_TO_PLAY) declareWinner();
   }
 
   function declareWinner() {
-    const winner = humanScore === computerScore
-        ? 'nobody! It\'s a tie!'
-        : humanScore > computerScore
-            ? 'you!'
-            : 'the computer!'
-
-    const winnerDeclaration = `Game over! And the winner is... ${winner}`;
-    const finalScore = `Final score:\n  You: ${humanScore}\n  Computer: ${computerScore}\n  Ties: ${ties}`;
-    console.log(`${winnerDeclaration}\n\n${finalScore}`);
+    const buttons = document.querySelectorAll('button');
+    buttons.forEach(button => { button.disabled = true });
+    displayResult(`Game over! And the winner is... ${humanScore > computerScore ? 'you' : 'the computer'}!`);
   }
 
-  playMultipleRounds(5);
-  declareWinner();
+  function displayResult(message) {
+    const resultsDiv = document.querySelector('#results');
+    const result = document.createElement('p');
+    result.textContent = `${message} (You: ${humanScore} - Computer: ${computerScore} - Ties: ${ties})`;
+    resultsDiv.appendChild(result);
+  }
+
+  const body = document.querySelector('.button-container');
+  body.addEventListener('click', (e) => {
+    playRound(e.target.id, getComputerChoice());
+  })
 }
 
 playGame();
