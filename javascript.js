@@ -5,7 +5,7 @@ function getComputerChoice() {
 }
 
 function playGame() {
-  const ROUNDS_TO_PLAY = 5;
+  const WINNING_SCORE = 5;
 
   let humanScore = 0;
   let computerScore = 0;
@@ -48,7 +48,7 @@ function playGame() {
         break;
     }
 
-    if (humanScore === ROUNDS_TO_PLAY || computerScore === ROUNDS_TO_PLAY) declareWinner();
+    if (humanScore === WINNING_SCORE || computerScore === WINNING_SCORE) declareWinner();
   }
 
   function declareWinner() {
